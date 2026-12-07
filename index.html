@@ -2554,6 +2554,12 @@ v28HandBind=function(){
  const g=v28Game={mode:'hand',phase:'ready',active:false,start:0,percent:0,down:false,
    covered:new Set(),targets:[],total:0,raf:0,lastShot:0,posX:280,posY:260,keys:new Set()};
  const canvas=$('v28-hand-canvas'),ctx=canvas.getContext('2d'),image=$('v28-hand-image'),startButton=$('v28-hand-start');
+ // [brushup] DPR対応: バッキングストアを実解像度化し、描画・判定は従来どおり560x517の
+ // 論理座標(手イラストの原寸と同一)で行う。coords()とキーボード移動のクランプも論理座標に
+ // 統一したため、入力マスク(5pxグリッド)・半径・到達率の計算は変更前と完全に同一。
+ const v29Dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1));
+ if(v29Dpr!==1){canvas.width=Math.round(560*v29Dpr);canvas.height=Math.round(517*v29Dpr);}
+ ctx.setTransform(v29Dpr,0,0,v29Dpr,0,0);
  const status=$('v28-hand-status');
  function prepare(){
   if(g.total || !image.complete || !image.naturalWidth)return;
@@ -2568,8 +2574,8 @@ v28HandBind=function(){
  }
  if(image.complete)prepare();else image.onload=prepare;
  function coords(e){const r=canvas.getBoundingClientRect();return{
-   x:Math.max(0,Math.min(canvas.width,(e.clientX-r.left)/r.width*canvas.width)),
-   y:Math.max(0,Math.min(canvas.height,(e.clientY-r.top)/r.height*canvas.height))};}
+   x:Math.max(0,Math.min(560,(e.clientX-r.left)/r.width*560)),
+   y:Math.max(0,Math.min(517,(e.clientY-r.top)/r.height*517))};}
  function spray(x,y){
   if(v28Game!==g||!g.active)return;
   g.posX=x;g.posY=y;prepare();if(!g.total)return;
@@ -2608,7 +2614,7 @@ v28HandBind=function(){
   $('v28-hand-time').textContent=seconds.toFixed(1);
   let dx=Number(g.keys.has('ArrowRight'))-Number(g.keys.has('ArrowLeft')),
       dy=Number(g.keys.has('ArrowDown'))-Number(g.keys.has('ArrowUp'));
-  if(dx||dy){const len=Math.hypot(dx,dy)||1;g.posX=Math.max(0,Math.min(canvas.width,g.posX+dx/len*10));g.posY=Math.max(0,Math.min(canvas.height,g.posY+dy/len*10));}
+  if(dx||dy){const len=Math.hypot(dx,dy)||1;g.posX=Math.max(0,Math.min(560,g.posX+dx/len*10));g.posY=Math.max(0,Math.min(517,g.posY+dy/len*10));}
   if((g.down||g.keys.has('Space')||g.keys.has('KeyE'))&&now-g.lastShot>=V29_SLC.handSprayMs){
    spray(g.posX,g.posY);g.lastShot=now;
   }
