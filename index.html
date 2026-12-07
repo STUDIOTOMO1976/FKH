@@ -1521,7 +1521,7 @@ input[type="submit"]:not(.characterCard):not(.station):not(.spark):not(.cinemaSk
 input[type="reset"]:not(.characterCard):not(.station):not(.spark):not(.cinemaSkip):not(.introGhost):not(.v26-device):not(.v26-secret):not(.v26-reset):not(.v26-mobile-menu-trigger):not(.current):active,
 a.btn:not(.characterCard):not(.station):not(.spark):not(.cinemaSkip):not(.introGhost):not(.v26-device):not(.v26-secret):not(.v26-reset):not(.v26-mobile-menu-trigger):not(.current):active,
 .btn:not(.characterCard):not(.station):not(.spark):not(.cinemaSkip):not(.introGhost):not(.v26-device):not(.v26-secret):not(.v26-reset):not(.v26-mobile-menu-trigger):not(.current):active{filter:brightness(1.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 1px 0 rgba(255,255,255,.4),0 2px 6px rgba(15,35,60,.18);}
-button,button[class][class],input[type="button"],input[type="submit"],input[type="reset"],a.btn,.btn:focus-visible{outline:3px solid rgba(37,99,235,.55);outline-offset:2px;}
+button:focus-visible,button[class][class]:focus-visible,input[type="button"]:focus-visible,input[type="submit"]:focus-visible,input[type="reset"]:focus-visible,a.btn:focus-visible,.btn:focus-visible{outline:3px solid rgba(37,99,235,.55);outline-offset:2px;}
 button:not(.characterCard):not(.station):not(.spark):not(.cinemaSkip):not(.introGhost):not(.v26-device):not(.v26-secret):not(.v26-reset):not(.v26-mobile-menu-trigger):not(.current):not(.tinyButton),
 button[class][class]:not(.characterCard):not(.station):not(.spark):not(.cinemaSkip):not(.introGhost):not(.v26-device):not(.v26-secret):not(.v26-reset):not(.v26-mobile-menu-trigger):not(.current):not(.tinyButton),
 input[type="button"]:not(.characterCard):not(.station):not(.spark):not(.cinemaSkip):not(.introGhost):not(.v26-device):not(.v26-secret):not(.v26-reset):not(.v26-mobile-menu-trigger):not(.current):not(.tinyButton),
@@ -4124,4 +4124,47 @@ function visibility(){root.classList.toggle('fki325-idle',document.hidden)}
 document.addEventListener('visibilitychange',visibility,{passive:true});visibility();
 // Keep decorative images off the critical decoding path; the cover remains eager.
 document.querySelectorAll('.screen:not(.active) img').forEach(img=>{if(!img.hasAttribute('loading'))img.loading='lazy';if(!img.hasAttribute('decoding'))img.decoding='async'});
-})();</script></body></html>
+})();</script>
+<style id="studiotomo-button-fix-v1">
+/* Button readability fix v4: restore original colored gradients that the unify glass layer overrode (white text became unreadable). Selectors redefined by other design layers are excluded. */
+.mainBtn{background-image:linear-gradient(130deg,#ffad4e,#ff6d61)!important;}
+.darkBtn{background-image:linear-gradient(130deg,#4dbdc0,#3a9cc4)!important;}
+#play .station{background-image:linear-gradient(135deg,rgba(255,255,255,.97),rgba(255,255,255,.84))!important;}
+.modalWrap.starMode .modalTop{background-image:linear-gradient(95deg,#352e38,#62505b)!important;}
+.starPocket:after{background-image:linear-gradient(108deg,transparent 0%,#ffffff55 20%,transparent 27%,transparent 69%,#ffffff55 86%,transparent 93%)!important;}
+.starPocket.cardUnlocked.justCollected:before{background-image:linear-gradient(135deg,#ff8c71,#ffcf69)!important;}
+.starPocket.cardUnlocked.justCollected:after{background-image:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.15) 20%,rgba(255,255,255,.9) 32%,transparent 45%,transparent 70%,rgba(255,255,255,.75) 82%,transparent 100%)!important;}
+.starPocket .starCardFace{background-image:linear-gradient(145deg,#fffcf0 3%,#f8e8ce 52%,#f2caa3)!important;}
+.starPocket.cardUnlocked{background-image:linear-gradient(150deg,#fcf8f1,#e1dcd7)!important;}
+.starPreviewCard:has(.originalStarCard){background-image:linear-gradient(145deg,#fffdf4,#fff0c9)!important;}
+#home .heroActions{background-image:linear-gradient(125deg,rgba(7,38,54,.96),rgba(30,85,95,.95))!important;}
+#choose .characterCard.selected{background-image:linear-gradient(140deg,#fff8e4,#fff0c8)!important;}
+.heroActions{background-image:linear-gradient(180deg,rgba(255,255,255,.92),rgba(248,243,230,.94))!important;}
+.characterCard.selected{background-image:linear-gradient(180deg,#fffefb,#e9fbf5)!important;}
+.station{background-image:linear-gradient(180deg,rgba(255,255,255,.96),rgba(248,250,249,.92))!important;}
+.station.done{background-image:linear-gradient(180deg,#effff8,#dbf8ea)!important;}
+.station .number{background-image:linear-gradient(180deg,#ffae64,#ff8e58)!important;}
+.modal{background-image:linear-gradient(180deg,#fffefb,#f3f8f7)!important;}
+.modalTop{background-image:linear-gradient(135deg,#dff0ec,#f7ead3)!important;}
+.starPocket{background-image:linear-gradient(180deg,#ffffff,#edf5f3)!important;}
+.cardUnlocked{background-image:linear-gradient(180deg,#ffffff,#edf8f5)!important;}
+.starPreviewCard{background-image:linear-gradient(180deg,#fffefc,#eff7f5)!important;}
+.starPreviewCard button{background-image:linear-gradient(130deg,#50c2aa,#2f8fc5)!important;}
+.endingCaption{background-image:linear-gradient(180deg,rgba(14,62,75,0),rgba(14,62,75,.72) 24%,rgba(14,62,75,.92))!important;}
+#home .mainBtn{background-image:linear-gradient(120deg,#ffc163,#ff8b54)!important;}
+.v26-brand-lead{background-image:linear-gradient(90deg,rgba(246,97,164,.88),rgba(241,125,175,.58))!important;}
+.v26-tabs button{background-image:linear-gradient(160deg,rgba(255,255,255,.92),rgba(217,231,240,.84))!important;}
+.v26-tabs button.current{background-image:linear-gradient(140deg,#02a7ff,#1e56cf)!important;}
+.v26-tabs button:focus-visible{background-image:linear-gradient(140deg,#02a7ff,#1e56cf)!important;}
+#end .v26-end-buttons button{background-image:linear-gradient(135deg,#fffef7,#e9f4f7)!important;}
+#end .v26-end-buttons button#v26-end-cards{background-image:linear-gradient(145deg,#ffe59c,#ffae5a)!important;}
+#end .v26-end-buttons button.v26-danger{background-image:linear-gradient(145deg,#ffb8ce,#ec648c)!important;}
+.v26-danger{background-image:linear-gradient(145deg,#ffb8ce,#ec648c)!important;}
+#modalWrap .modalTop{background-image:linear-gradient(125deg,#dbf1ed,#f6e5be)!important;}
+#modalWrap.starMode .v25-complete-tag{background-image:linear-gradient(100deg,#ffe57d,#fff8cb,#ffc66b)!important;}
+#end .v26-end-overlay{background-image:linear-gradient(180deg,rgba(12,48,65,0),rgba(13,56,70,.62) 20%,rgba(10,50,63,.84))!important;}
+.v26-brand::after{background-image:linear-gradient(90deg,transparent,#f6c86b 15%,#fff5c9 48%,#f4be61 80%,transparent)!important;}
+.ft-detail{background-image:linear-gradient(150deg,#fffdf7,#fff0ce)!important;}
+.v36-preview-card{background-image:linear-gradient(180deg,#fffdf7,#ffefc9)!important;}
+</style>
+</body></html>
